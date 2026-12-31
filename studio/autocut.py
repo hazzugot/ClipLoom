@@ -9,15 +9,15 @@ from studio.workshop import INBOX, read, recording, render, require, save
 CAMPAIGN = ("mailbox", "mailroute", "mailbuild")
 
 
-def choose(duration, samples):
-    require(24 <= duration <= 7200, "Use a recording from 24 seconds to two hours.")
+def choose(duration, samples, count=6):
+    require(4 * count <= duration <= 7200, "Use a longer recording up to two hours.")
     times = np.array([s[0] for s in samples])
     values = np.array([s[1] for s in samples])
     require(len(times) > 1, "No usable video frames")
     starts = []
-    for part in range(6):
-        left = part * duration / 6
-        right = (part + 1) * duration / 6 - 4
+    for part in range(count):
+        left = part * duration / count
+        right = (part + 1) * duration / count - 4
 
         def score(start):
             a, b = np.searchsorted(times, [start, start + 4])
@@ -29,7 +29,7 @@ def choose(duration, samples):
     return starts
 
 
-def analyse(filename):
+def analyse(filename, *, short=False):
     path = recording(filename)
     samples = []
     prev = None
@@ -40,7 +40,10 @@ def analyse(filename):
             "Re-export the recording as constant frame rate MP4.",
         )
         duration = float(stream.duration * stream.time_base)
-        require(24 <= duration <= 7200, "Use a recording from 24 seconds to two hours.")
+        count = max(1, min(6, int(duration / 4))) if short else 6
+        require(
+            4 * count <= duration <= 7200, "Use a longer recording up to two hours."
+        )
         stream.thread_count = 2
         origin = float((stream.start_time or 0) * stream.time_base)
         for f in src.decode(stream):
@@ -59,7 +62,7 @@ def analyse(filename):
             score = min(diff, 36) if small.std() > 10 and small.mean() > 14 else 0
             samples.append((t, score))
             prev = small
-    return choose(duration, samples)
+    return choose(duration, samples, count)
 
 
 def apply(p, filename):

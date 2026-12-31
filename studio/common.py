@@ -24,7 +24,11 @@ def digest(p):
 def brand(b):
     if b != "play":
         raise ValueError("Unknown brand")
-    return json.loads((ROOT / f"assets/brands/{b}.json").read_text(encoding="utf-8"))
+    cfg = json.loads((ROOT / f"assets/brands/{b}.json").read_text(encoding="utf-8"))
+    if (STATE / "profile.json").is_file():
+        profile = json.loads((STATE / "profile.json").read_text(encoding="utf-8"))
+        cfg.update(name=profile["name"], accent=profile["accent"])
+    return cfg
 
 
 def key(s):

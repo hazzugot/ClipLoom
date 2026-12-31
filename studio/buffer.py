@@ -1,4 +1,4 @@
-"""Interactive Buffer scheduler. The web editor and automatic render jobs never invoke this."""
+"""Buffer API and scheduler shared by the desktop review and terminal clients."""
 
 import base64
 import datetime as dt
@@ -130,7 +130,8 @@ def metadata(service, title, flags):
     return {service: values[service]}
 
 
-def build(names, channels, start, hours, flags, live=False):
+def build(names, channels, start, hours, flags, live=False, *, out=None):
+    out = out or OUT
     require(
         1 <= len(names) <= 10 and 1 <= hours <= 720,
         "Select 1–10 videos with a spacing of 1–720 hours.",
@@ -145,8 +146,8 @@ def build(names, channels, start, hours, flags, live=False):
     )
     result = []
     for i, name in enumerate(names):
-        info = cut(name)
-        path = OUT / name
+        info = cut(name, out=out)
+        path = out / name
         spec = read(path / "spec.json")
         if live:
             require(
@@ -208,7 +209,7 @@ def marker(row):
     return LOG / token
 
 
-def preflight(api, org, plan):
+def preflight(api, org, plan, *, out=None):
     require(
         plan
         and min(utc(r["post"]["dueAt"]) for r in plan)
@@ -264,17 +265,18 @@ def preflight(api, org, plan):
                 "Existing caption or time in Buffer. Review the queue first.",
             )
     for row in plan:
-        require(cut(row["film"])["hash"] == row["sha"], "Changed cut")
+        require(cut(row["film"], out=out)["hash"] == row["sha"], "Changed cut")
 
 
-def send(api, org, plan):
-    preflight(api, org, plan)
+def send(api, org, plan, *, out=None, workspace=None):
+    out = out or OUT
+    preflight(api, org, plan, out=out)
     assets = {}
     for row in plan:
         sha = row["sha"]
         folder = marker(row)
         if sha not in assets:
-            content = (OUT / row["film"] / "film.mp4").read_bytes()
+            content = (out / row["film"] / "film.mp4").read_bytes()
             require(hashlib.sha256(content).hexdigest() == sha, "Changed film")
             assets[sha] = api.upload(org["id"], content)
         post = {**row["post"], "assets": [{"video": {"id": assets[sha]}}]}
@@ -284,7 +286,14 @@ def send(api, org, plan):
         )
         save(
             folder / "attempt.json",
-            {"film": row["film"], "sha256": sha, "payload": post},
+            {
+                "film": row["film"],
+                "sha256": sha,
+                "payload": post,
+                "workspace": workspace,
+                "service": row["channel"]["service"],
+                "account": row["channel"].get("name", ""),
+            },
         )
         res = api.query(CREATE, {"input": post})["createPost"]
         require(

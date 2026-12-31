@@ -1,29 +1,44 @@
-# Schedule your clips through Buffer
+# Connect your social accounts
 
-The easiest workflow is a single session. Cliploom makes videos locally. You review the videos, then give Buffer a schedule. Once confirmed by Buffer, the computer can be off at the scheduled times.
+Open **Social accounts** inside the channel you want to use. You can repeat these steps for a second project. Skip this guide if you only want to save MP4s.
 
-## Connect your own channels
+![Social accounts setup in an example project](social.png)
 
-1. In [Buffer](https://publish.buffer.com/) connect the game’s channels you manage. Check each exact page or handle. This launcher supports eligible Instagram Reels, Facebook Page Reels, TikTok videos and YouTube Shorts. It filters out locked, paused, disconnected, personal Instagram and non-Page Facebook channels. Accounts that require mobile reminders or another person's approval should use Buffer's own composer.
-2. Open [Buffer's getting started guide](https://developers.buffer.com/guides/getting-started.html) and use **Get API Key**. Create a personal key for your own organisation with account, organisation, channel and post reading, post creation, and media permissions. Include **assets:write** for direct uploads and **assets:read** for inspection where offered. Follow the scopes offered to your account. Keep the key in a password manager. Do not put it into the project, chat or a scheduled task.
-3. Check your connected channel allowance, queue space and key access. You may have fewer than four channels available. Only select accounts your plan already supports. No upgrade is automatic. If your account has no suitable API access, upload the MP4 and copy the caption from copy.txt in Buffer's own composer.
+## 1. Link your profiles in Buffer
 
-## Practise offline
+[Open Buffer](https://publish.buffer.com/), sign in and check the organisation. Select **+ New → Connect a New Channel**. Choose the network, sign in on that network's own site and review permissions. Check the exact name and handle back in Buffer. Repeat for each account.
 
-Make the sample in the editor. Run **Buffer.cmd** on Windows or **sh Buffer.sh** on Linux. Press Enter instead of typing CONNECT. Select the sample number, then try `1 3` for two simulated destinations. Enter a time such as `2030-01-21T18:00Z` and answer the disclosure prompts. This only prints the plan. The sample is for practice.
+| Destination | How to connect |
+|---|---|
+| TikTok | Sign in to the intended TikTok profile, select TikTok in Buffer and authorise that profile. Check that automatic publishing is available. |
+| Instagram Reels | Use a Business or Creator profile. Choose Instagram in Buffer and complete the requested permissions. Confirm the correct professional account. |
+| Facebook Reels | Use a Facebook login with full control of the Page. Select Facebook, then choose the Page you manage. Personal profiles are unsupported. |
+| YouTube Shorts | Use the Google account that owns the channel. Choose YouTube, select the exact channel and grant access. Check the channel if you manage more than one. |
 
-## Schedule real posts
+See [Buffer’s illustrated channel guide](https://support.buffer.com/en-us/articles/connecting-your-channels-to-buffer-HvWLgAJvL9). Only connect destinations covered by your account. Check your plan, permissions and queue space. For reminder-only posts or an approval workflow, use Buffer's composer.
 
-1. Watch every finished cut in **Review**. Select only final cuts made from your own material, 720p or 1080p, at most 100 MiB each. Check names, claims, game rights, audience, pronunciation and formatting. Use **Revise** to change a caption. Use a separate batch if disclosures or audiences differ.
-2. Open the Buffer launcher. Type **CONNECT**. Select the cuts in posting order. For example, `3 1 2` means item 3 first, then item 1, then item 2. Use one revision per story, up to ten cuts.
-3. Enter your key at the hidden terminal prompt. Cliploom keeps it in process memory only. Choose the organisation by number, then the destinations by number separated by spaces. The same selected accounts receive each video.
-4. Set the first UTC timestamp, including the final Z. Allow at least 30 minutes. Enter the spacing in hours between videos. All destinations for the same video use its scheduled time. Times are absolute UTC, including across daylight-saving changes.
-5. Decide the AI disclosure, YouTube audience and TikTok own-brand or sponsored flags honestly. Promoting your own game and a paid third-party partnership are separate questions. If a needed setting is unavailable, use the native composer. YouTube uses the Gaming category and public visibility. Instagram uses a Reel without separately sharing to feed. The API request also marks creation as AI-assisted.
-6. Read the plan, including every channel name, time, caption, video ID and setting. Three films on two channels means six posts. Only type the displayed **SCHEDULE** phrase when the full plan is correct. Pressing Enter alone cancels before upload. The launcher rechecks channel availability, queued times and caption collisions, then uploads once per film and schedules each destination separately.
-7. Check for a confirmed receipt per destination and compare [Buffer's queue](https://publish.buffer.com/) to the plan. A receipt confirms scheduling. Check delivery later in Buffer. Use Buffer itself to change or cancel pending posts.
+## 2. Authorise this device
 
-## Recovery and limits
+1. Open [Buffer API settings](https://publish.buffer.com/settings/api) or follow [Get API Key](https://developers.buffer.com/guides/getting-started.html). Create a key for your organisation. Allow account, organisation, channel and post reads, post creation and asset reads and uploads (`assets:read` and `assets:write` where offered).
+2. In Cliploom, paste that key into **Buffer API key** and click **Find my accounts**. Keep passwords, sign-in codes and the key out of messages and project files.
+3. Select the organisation. Tick **only** the accounts for the current project. Use **Refresh accounts** if you just added one. Greyed-out accounts may be paused, locked, disconnected or missing scheduling rights.
+4. Select **Save accounts**. By default the key lasts for this app session. To remember it, tick **Save this key in my system keyring** before saving. This uses Windows Credential Manager or Linux Secret Service. If unavailable, leave the box unticked.
+5. On a later visit, **Unlock saved key** or enter the key again. **Lock this session** clears active access for this channel. **Disconnect** removes its saved connection locally. Revoke an unwanted API key in Buffer. Existing scheduled posts stay in Buffer.
 
-The app stores attempt records and returned IDs under `CliploomData/buffer`. A failed or interrupted batch can be partially scheduled. Inspect the queue, the individual channels and the local records first. Never erase an attempt to force a retry. Reconcile uncertain items in Buffer. Submit only missing items after checking, using Buffer's composer for uncertain cases. An identical film and channel pair cannot be resubmitted from the same workspace. Keep one publishing workspace. Another device will not share this local protection.
+If your account has no suitable API key, download **Video** and **Caption** from the edit, create a post in Buffer, attach the MP4, paste the caption, choose channels and schedule there.
 
-If a scheduled time, caption, account or media receipt differs, the app stops. A full queue, unsupported account, API limit or incomplete media response also stops progress. There is no automatic retry or rollback. Use [Buffer's media guide](https://developers.buffer.com/guides/hosting-media.html), [post scheduling guide](https://developers.buffer.com/guides/posts-and-scheduling.html) and [video post example](https://developers.buffer.com/examples/create-video-post.html) to check current requirements. For the separate weekly widescreen edition see [YouTube](YOUTUBE.md).
+## 3. Review and schedule
+
+For practice, try the built-in sample and choose **Preview a schedule**. Example destinations receive nothing. For a real schedule use your own footage rendered at 720p or 1080p, at most 100 MiB per export.
+
+1. Check each finished video with sound. Click **Schedule video**, or in **Library** tick 1–10 videos in posting order and click **Schedule selected**. Choose one version per story.
+2. Tick the intended destinations. Pick a first time more than 15 minutes ahead, preferably an hour or more. Check the displayed time zone. Spacing is elapsed hours between videos. Each video goes to all chosen destinations at the same time. Three videos on two accounts make six posts.
+3. Decide the AI disclosure, YouTube audience and TikTok own-brand and sponsorship answers. Use separate batches if answers differ. Instagram uses Reels without separate feed sharing. Choose the appropriate YouTube category. Shorts are scheduled with public visibility. Use the native composer if you need different settings or additional disclosures.
+4. **Review posts** lets you tailor each account's caption. Choose **Check final schedule**. Verify the video version, account, time and words for every post. **Cancel** leaves everything local. The **Schedule … public posts** button uploads and schedules the displayed plan. Review again if it expires after ten minutes.
+5. Keep Cliploom open until it finishes. Open **Planner → Refresh queue** and compare with [Buffer](https://publish.buffer.com/). Verified receipts show that scheduling succeeded. Check actual delivery later in Buffer. Change or cancel a pending post there.
+
+## If anything stops
+
+A batch may be partly scheduled. Check **Planner**, Buffer's queue and the destination before doing anything else. Cliploom checks times, captions and queue space before uploading. It saves attempts and receipts in `CliploomData/buffer` and blocks repeat attempts for the same video and account on this installation. Keep those records. Resolve unclear results in Buffer and schedule only confirmed missing posts. Another computer cannot see these local safeguards.
+
+[Buffer media uploads](https://developers.buffer.com/guides/hosting-media.html) · [Scheduling reference](https://developers.buffer.com/guides/posts-and-scheduling.html) · [Separate widescreen editions](YOUTUBE.md)

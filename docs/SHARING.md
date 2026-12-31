@@ -24,7 +24,7 @@ git remote add origin https://github.com/OWNER/REPOSITORY.git
 git push -u origin main
 ```
 
-A colleague with access can use **Code → Download ZIP**. For a versioned download, create a release tagged v1.1.0 and attach the original ZIP and checksum as a matched pair. The checksum applies to the exact attached file. GitHub's generated source archives may have different bytes.
+A colleague with access can use **Code → Download ZIP**. For a versioned download, create a release tagged v2.0.0 and attach the original ZIP and checksum as a matched pair. The checksum applies to the exact attached file. GitHub's generated source archives may have different bytes.
 
 ## Included material and optional downloads
 

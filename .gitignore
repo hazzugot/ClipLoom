@@ -42,3 +42,7 @@ Thumbs.db
 !examples/mailroute.json
 !examples/mailbuild.json
 .runtime/
+.cliploom-session
+channels/
+imports/
+buffer/

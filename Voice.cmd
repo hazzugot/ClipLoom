@@ -17,5 +17,5 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-echo Restart Cliploom or click Refresh to enable George.
+echo Reopen Create in Cliploom to enable George.
 pause

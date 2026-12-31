@@ -49,7 +49,15 @@ def banner(b, start, title, index, count):
             require(d.textlength(t, font=font(face, size, 700)) <= 540, "Text too wide")
             write(x, y + i * int(size * 1.12), t, size, colour, face, 700)
 
-    write(68, 96, cfg["name"], 48, paper, face, 700)
+    write(
+        68,
+        96,
+        cfg["name"],
+        min(48, int(535 / font(face, 48, 700).getlength(cfg["name"]) * 48)),
+        paper,
+        face,
+        700,
+    )
     write(70, 175, "WEEK OF  " + start.strftime("%d %b %Y").upper(), 24, mint)
     write(70, 328, f"CHAPTER  {index + 1:02d}  /  {count:02d}", 25, sun)
     for size in range(60, 29, -2):
@@ -71,7 +79,7 @@ def banner(b, start, title, index, count):
     d.polygon([(366, 887), (366, 930), (401, 908)], fill=ink)
     x = 1344
     write(x, 330, "YOUR TURN", 26, mint)
-    block(x, 396, ["What should", "we play", "next?"], 70, paper)
+    block(x, 396, ["What should", "we try", "next?"], 70, paper)
     write(x, 858, "Tell us in the comments.", 34, mint)
     for j in range(count):
         step = 490 / count
@@ -187,11 +195,11 @@ def encode(b, start, rows, work):
     for p in [work / "parts.txt", *work.glob("part*.mkv")]:
         p.unlink()
     name = brand(b)["name"]
-    title = f"{len(rows)} Gameplay Highlights | {name} · {start:%d %b %Y}"
+    title = f"{len(rows)} Highlights | {name} · {start:%d %b %Y}"
     desc = (
-        "This week’s plays and tips. Which one would you try?\n\n"
+        "Which moment stood out this week?\n\n"
         + "\n".join(chapters)
-        + "\n\nWhat should we play next?"
+        + "\n\nWhat should we try next?"
     )
     info = {
         "brand": b,

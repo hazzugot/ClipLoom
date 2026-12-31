@@ -12,10 +12,10 @@ if not exist ".venv\Scripts\python.exe" (
         if errorlevel 1 goto error
     )
 )
-if not exist ".venv\cliploom-installed" (
+if not exist ".venv\cliploom-2-installed" (
     ".venv\Scripts\python.exe" -m pip install -r requirements.txt
     if errorlevel 1 goto error
-    echo 1 > ".venv\cliploom-installed"
+    echo 1 > ".venv\cliploom-2-installed"
 )
 ".venv\Scripts\python.exe" -m studio check
 if errorlevel 1 goto error

@@ -54,8 +54,8 @@ def valid(s):
         )
     ):
         raise ValueError("Provide a source list containing HTTPS links")
-    if len(s["scenes"]) != 6 or any(sc["seconds"] != 4 for sc in s["scenes"]):
-        raise ValueError("Use six 4 second clips")
+    if not 1 <= len(s["scenes"]) <= 6 or any(sc["seconds"] != 4 for sc in s["scenes"]):
+        raise ValueError("Use up to six 4 second clips")
     for sc in s["scenes"]:
         if (
             sc["view"] != "asset"
@@ -169,11 +169,15 @@ def layout(im, s, j, t, marks=None):
     logo = emblem(s["brand"])
     im.paste(logo, (90, 123), logo)
     d.text(
-        (183, 163), b["name"], anchor="lm", font=font(b["font"], 43, 610), fill=paper
+        (183, 163),
+        b["name"],
+        anchor="lm",
+        font=fit(b["name"], b["font"], 43, 610, 535, 20),
+        fill=paper,
     )
     d.text(
         (903, 164),
-        "PLAY " + s["episode"],
+        "NO. " + s["episode"],
         font=font("dmsans", 26, 640),
         anchor="rm",
         fill=accent,

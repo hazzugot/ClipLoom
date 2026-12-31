@@ -82,7 +82,7 @@ def demo(voice=False):
     path = INBOX / "cliploom-mailbox-sample.mp4"
     require(
         not path.exists(),
-        "Sample already exists. Choose it in Recording or see Review.",
+        "Sample already exists. Go to Create and choose existing footage, or open Library.",
     )
     with subprocess.Popen(
         [

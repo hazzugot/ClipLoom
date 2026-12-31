@@ -36,8 +36,8 @@ def save(path, data, *, replace=False):
         temp.unlink(missing_ok=True)
 
 
-def cut(name):
-    path = OUT / key(name)
+def cut(name, *, out=None):
+    path = (out or OUT) / key(name)
     receipt = read(path / "receipt.json")
     for file in ["film.mp4", "spec.json", "captions.srt"]:
         require(
@@ -63,6 +63,13 @@ def edition(brand, start, names, *, preview=False):
     require(
         len({n.rsplit("-r", 1)[0] for n in names}) == len(names),
         "Use one revision per story",
+    )
+    require(
+        all(
+            len(read(OUT / r["film"] / "spec.json").get("scenes", [])) == 6
+            for r in rows
+        ),
+        "Choose full 24-second videos for a weekly edition",
     )
     dest = EDITIONS / key(
         ("preview-" if preview else "week-") + brand + "-" + str(start)
@@ -158,14 +165,18 @@ def render(p, filename):
     spec = project(p)
     spec["sample"] = filename in (
         "cliploom-mailbox-sample.mp4",
+        "v2cc227e9d426fd1e45f3f36f3faf55c6.mp4",  # Imported release demo
         "cliploom-test-pattern.mp4",
     ) or p["id"].startswith("demo-")
     src = recording(filename)
     if p["voice"]:
+        from studio.george import HOME
+
         require(
-            (STATE / "voice/timed.onnx").is_file(),
+            (HOME / "timed.onnx").is_file(),
             "Run python -m studio voice-setup first",
         )
+    p = dict(p, source=filename)
     name = key(f"{spec['id']}-r{spec['revision']}")
     folder = OUT / name
     require(not folder.exists(), "Cut already exists. Increase the revision number.")

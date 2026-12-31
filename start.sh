@@ -11,9 +11,9 @@ if ! test -x .venv/bin/python; then
     .runtime/uv --no-config venv --python 3.13 --managed-python --seed .venv
   fi
 fi
-if ! test -e .venv/cliploom-installed; then
+if ! test -e .venv/cliploom-2-installed; then
   .venv/bin/python -m pip install -r requirements.txt
-  touch .venv/cliploom-installed
+  touch .venv/cliploom-2-installed
 fi
 .venv/bin/python -m studio check
 case "${1:-desk}" in

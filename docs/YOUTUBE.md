@@ -1,12 +1,12 @@
 # YouTube and weekly automation
 
-Everything here is optional. You can use the editor and upload reviewed files manually in [YouTube Studio](https://studio.youtube.com/). Use a single publisher for a given channel. The [Buffer launcher](BUFFER.md) can schedule Shorts separately. Use this guide for performance readings and the longer weekly edition.
+Everything here is optional. You can use the editor and upload reviewed files manually in [YouTube Studio](https://studio.youtube.com/). Use a single publisher for a given channel. The [Social accounts panel](BUFFER.md) can schedule Shorts separately. Use this guide for performance readings and the longer weekly edition.
 
 ## 1. Prepare a public read key
 
 In your own [Google Cloud project](https://console.cloud.google.com/), enable **YouTube Data API v3**. Under APIs & Services → Credentials create an API key and restrict it to that API. Check your own quota and applicable terms. Keep the key outside the project. The [public read API](https://developers.google.com/youtube/v3/docs/videos/list) only needs the registered public video IDs. A read key cannot authorise uploads.
 
-Open a terminal in the project and activate the environment as shown in [the editor guide](EDITOR.md). Publish the individual Shorts manually or via Buffer first. For each public Short, link the exact local cut name to its video ID and your channel ID. Use the eleven-character video ID from the Short URL and the UC-prefixed channel ID from [advanced account settings](https://www.youtube.com/account_advanced). Replace all capital placeholders.
+Open a terminal in the project and activate the environment as shown in [the editor guide](EDITOR.md). Select the correct channel folder as described there. Use full 24-second cuts only. Replace obby-r2 and tip-r2 with your actual output folder names. Publish the individual Shorts manually or via Buffer first. For each public Short, link the exact local cut name to its video ID and your channel ID. Use the eleven-character video ID from the Short URL and the UC-prefixed channel ID from [advanced account settings](https://www.youtube.com/account_advanced). Replace all capital placeholders.
 
 ```text
 python -m studio track obby-r2 VIDEO_ID_ONE CHANNEL_ID
@@ -17,11 +17,11 @@ python -m studio weekly
 
 The terminal asks privately for your read key when needed. Cliploom reads registered public videos in groups of up to 50. It checks the channel, public visibility, approximate 24-second duration and local file integrity. **You must match each local file to the correct uploaded video.** The API does not establish a binary match or guarantee classification as a Short. Missing or non-public videos are excluded. A channel or duration mismatch stops the build.
 
-**sync** records today's snapshot of lifetime views. Reopen the desk or use Refresh in Edit to update Performance. An unavailable count stays unavailable. Changing the selection changes the total. **weekly** also takes a snapshot and prepares the previous complete Monday–Sunday in UTC. The date comes from YouTube's publication timestamp. You can specify a completed Monday with `python -m studio weekly --week YYYY-MM-DD`. A build needs 2–31 distinct stories. Confirm the expected list before scheduling. One completed build per week prevents unintended replacements.
+**sync** records today's snapshot of lifetime views. Reopen Performance to see your latest snapshot. An unavailable count stays unavailable. Changing the selection changes the total. **weekly** also takes a snapshot and prepares the previous complete Monday–Sunday in UTC. The date comes from YouTube's publication timestamp. You can specify a completed Monday with `python -m studio weekly --week YYYY-MM-DD`. A build needs 2–31 distinct stories. Confirm the expected list before scheduling. One completed build per week prevents unintended replacements.
 
 ## 2. Automate preparation if desired
 
-The routine command is `python -m studio weekly`. It can prepare the private file and refresh analytics. It cannot upload. Run daily around 09:00 local time for daily readings and the previous week's compilation. A manual run works without a scheduler.
+For a 2.0 channel, the scheduled task needs the same CLIPLOOM_STATE as the interactive command. Replace CHANNEL_FOLDER with the ID under Channel settings → Local files. The routine command is `python -m studio weekly`. It can prepare the private file and refresh analytics. It cannot upload. Run daily around 09:00 local time for daily readings and the previous week's compilation. A manual run works without a scheduler.
 
 For unattended reads the task needs the restricted key in the process environment as `CLIPLOOM_YOUTUBE_KEY`. A missing key stops non-interactive runs. Use a trusted local credential manager that supplies the key to the process, or run interactively. Keep secrets out of task arguments, repository files, shell history and logs. See [Google's API key practices](https://cloud.google.com/docs/authentication/api-keys-use).
 
@@ -37,6 +37,7 @@ Description=Prepare private Cliploom weekly and view counts
 [Service]
 Type=oneshot
 WorkingDirectory=/absolute/path/to/Cliploom
+Environment=CLIPLOOM_STATE=%h/CliploomData/channels/CHANNEL_FOLDER
 ExecStart=/bin/sh -ec 'CLIPLOOM_YOUTUBE_KEY="$(secret-tool lookup app cliploom purpose public-read)" && export CLIPLOOM_YOUTUBE_KEY && exec .venv/bin/python -m studio weekly'
 UMask=0077
 ```
@@ -66,7 +67,7 @@ Check for a successful exit before enabling the timer. A locked or unavailable k
 
 ## 3. Upload a reviewed weekly edition
 
-For a manual upload, take the MP4 and chapter description from `CliploomData/editions/week-play-YYYY-MM-DD/`. For the optional command below, use the project you control. Configure the Google OAuth audience and test user if applicable. Create a [Desktop app OAuth client](https://developers.google.com/identity/protocols/oauth2/native-app). Keep the downloaded JSON in a private directory outside the source. Sign in as the manager of the exact channel. The command requests YouTube read and upload access using browser sign-in and stores no refresh token.
+For a manual upload, take the MP4 and chapter description from `CliploomData/channels/CHANNEL_FOLDER/editions/week-play-YYYY-MM-DD/`. For the optional command below, use the project you control. Configure the Google OAuth audience and test user if applicable. Create a [Desktop app OAuth client](https://developers.google.com/identity/protocols/oauth2/native-app). Keep the downloaded JSON in a private directory outside the source. Sign in as the manager of the exact channel. The command requests YouTube read and upload access using browser sign-in and stores no refresh token.
 
 Review **weekly.mp4** and **details.json**. Decide the audience and synthetic content disclosure yourself. Replace every placeholder below, including each YES_OR_NO with lowercase yes or no. Use a future UTC time at least 30 minutes away. The first date is the Monday covered by the edition.
 
