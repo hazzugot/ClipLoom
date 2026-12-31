@@ -1,0 +1,58 @@
+{
+  "id": "mailbuild",
+  "title": "Building a mailbox game | Pick the next upgrade",
+  "episode": 1,
+  "revision": 1,
+  "width": 1080,
+  "voice": false,
+  "description": "I’m testing ideas for the next mailbox upgrade. Which one gets your vote?",
+  "tags": [
+    "Roblox",
+    "GameDev",
+    "MailboxGame"
+  ],
+  "clips": [
+    {
+      "start": 0,
+      "heading": "Build log",
+      "text": "I’m working on my mailbox game.",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 4,
+      "heading": "Upgrade one",
+      "text": "Should I add more space for letters?",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 8,
+      "heading": "Upgrade two",
+      "text": "Or a flag that lights up?",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 12,
+      "heading": "Special mail",
+      "text": "What about a rare golden envelope?",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 16,
+      "heading": "The sound",
+      "text": "Should special mail have its own sound?",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 20,
+      "heading": "Your vote",
+      "text": "Which upgrade should I build first?",
+      "mode": "fit",
+      "focus": 0.5
+    }
+  ]
+}

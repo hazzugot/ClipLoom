@@ -1,0 +1,58 @@
+{
+  "id": "challenge",
+  "title": "Roblox challenge | Can I win without jumping?",
+  "episode": 3,
+  "revision": 1,
+  "width": 1080,
+  "voice": false,
+  "description": "One round without jumping. What rule should I add next?",
+  "tags": [
+    "Roblox",
+    "GamingChallenge",
+    "Gaming"
+  ],
+  "clips": [
+    {
+      "start": 0,
+      "heading": "No jumping",
+      "text": "Can I finish without jumping?",
+      "mode": "crop",
+      "focus": 0.5
+    },
+    {
+      "start": 4,
+      "heading": "The rule",
+      "text": "One jump and the run is over.",
+      "mode": "crop",
+      "focus": 0.5
+    },
+    {
+      "start": 8,
+      "heading": "Dead end",
+      "text": "The first gap looks impossible.",
+      "mode": "crop",
+      "focus": 0.5
+    },
+    {
+      "start": 12,
+      "heading": "Another route",
+      "text": "But look behind that wall.",
+      "mode": "crop",
+      "focus": 0.5
+    },
+    {
+      "start": 16,
+      "heading": "The shortcut",
+      "text": "This ramp goes straight to the top.",
+      "mode": "crop",
+      "focus": 0.5
+    },
+    {
+      "start": 20,
+      "heading": "What next?",
+      "text": "What rule should I add next?",
+      "mode": "crop",
+      "focus": 0.5
+    }
+  ]
+}

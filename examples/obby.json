@@ -1,0 +1,58 @@
+{
+  "id": "obby",
+  "title": "Can I clear this Roblox obby in one run?",
+  "episode": 1,
+  "revision": 1,
+  "width": 1080,
+  "voice": false,
+  "description": "Watch the last jump. Which obstacle would catch you out?",
+  "tags": [
+    "Roblox",
+    "Obby",
+    "Gaming"
+  ],
+  "clips": [
+    {
+      "start": 0,
+      "heading": "One run",
+      "text": "Can I beat this Roblox obby in one run?",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 4,
+      "heading": "First jump",
+      "text": "I start right at the edge.",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 8,
+      "heading": "The spinner",
+      "text": "I wait for the bar to pass.",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 12,
+      "heading": "Close call",
+      "text": "That nearly cost me the run.",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 16,
+      "heading": "Last jump",
+      "text": "One more jump to the finish.",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 20,
+      "heading": "Your turn",
+      "text": "Which obstacle should I try next?",
+      "mode": "fit",
+      "focus": 0.5
+    }
+  ]
+}

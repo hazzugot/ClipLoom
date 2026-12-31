@@ -1,0 +1,58 @@
+{
+  "id": "tip",
+  "title": "Roblox obby tip | How I time moving platforms",
+  "episode": 2,
+  "revision": 1,
+  "width": 1080,
+  "voice": false,
+  "description": "Here is the timing trick I use on moving platforms. What works for you?",
+  "tags": [
+    "Roblox",
+    "Obby",
+    "Gaming"
+  ],
+  "clips": [
+    {
+      "start": 0,
+      "heading": "Moving blocks",
+      "text": "Keep missing this moving platform?",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 4,
+      "heading": "Watch first",
+      "text": "Watch one full cycle before you jump.",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 8,
+      "heading": "Pick a mark",
+      "text": "Find a mark beside the track.",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 12,
+      "heading": "Time the jump",
+      "text": "I jump as it reaches that mark.",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 16,
+      "heading": "Aim ahead",
+      "text": "Aim for where the block will be.",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 20,
+      "heading": "Try it",
+      "text": "Does that work on your favourite map?",
+      "mode": "fit",
+      "focus": 0.5
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+"""Cliploom local film workshop."""

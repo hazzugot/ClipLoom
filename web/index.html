@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cliploom · Gameplay editor</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="bar"><strong><i>▶</i> Cliploom</strong><nav><button class="tab chosen" data-id="edit">Edit</button><button class="tab" data-id="review">Review</button><button class="tab" data-id="stats">Performance</button></nav><small>● &nbsp; LOCAL</small></div></header>
+<main>
+<div class="bar"><p id="brand"></p><output role="status" id="status">Starting…</output></div>
+<section id="edit">
+<h1>Turn gameplay into Shorts</h1>
+<div class="campaign"><div><small>MAILBOX GAME &nbsp; / &nbsp; QUICK START</small>
+<h2>See a delivery in 24 seconds</h2><p>Make a sample from an animated mailbox, or add recordings named <b>mail-*.mp4</b> to your inbox for automatic editing. Both options create local videos only.</p></div>
+<div><button id="sample">Try sample</button><button id="batch">Auto-create batch</button></div></div>
+<div class="columns">
+<aside>
+<div class="panel">
+<div class="bar"><h2>02 &nbsp; Recording</h2><button id="refresh">Refresh</button></div>
+<p>Put an MP4 you can use in this folder, then refresh.</p><code id="folder"></code>
+<label>Source<select id="file"></select></label>
+<video id="source" controls muted playsinline preload="metadata"></video>
+<button class="action" id="analyse">Auto Cut · Find six moments</button><p id="cue">Choose a recording to cue the clips.</p>
+<p>Source audio is off. Check chat, names and faces before sharing.</p></div>
+<div class="panel"><h2>01 &nbsp; Story</h2>
+<label>Starting script<select id="template"><option value="mailbox">Mailbox · Reveal</option><option value="mailroute">Mailbox · Route</option><option value="mailbuild">Mailbox · Upgrades</option><option value="obby">Obby run</option><option value="tip">Quick tip</option><option value="challenge">Challenge</option></select></label>
+<label>Project ID<input id="slug" maxlength="34"></label>
+<div class="pair"><label>Episode<input id="episode" type="number" min="1" max="999"></label><label>Revision<input id="revision" type="number" min="1" max="9999"></label></div>
+<label>Video title<input id="title" maxlength="95"></label>
+<label>Description<textarea id="description" rows="3"></textarea></label>
+<label>Tags · separate with spaces<input id="tags"></label></div>
+</aside>
+<article class="panel">
+<div class="bar"><h2>03 &nbsp; Timeline</h2><small>6 × 4 SEC &nbsp; / &nbsp; 9:16</small></div>
+<p>Use Auto Cut under Recording to choose the starts for you. To fine-tune a cut, pause on the first frame you want, then choose <b>Use playhead</b>. Edit the sample lines to match your run. George reads the caption under each heading.</p>
+<div id="rows"></div>
+<div class="bar"><label>Size<select id="width"><option value="540">540p draft</option><option value="720">720p</option><option value="1080">1080p</option></select></label>
+<label><input type="checkbox" id="voice"> George narration</label></div>
+<p id="voiceHint"></p><button id="render" class="action">Render Short &nbsp; →</button><p id="note" role="status"></p>
+</article>
+</div>
+</section>
+<section hidden id="review">
+<h1>Review your cuts</h1>
+<div class="columns"><aside class="panel"><h2>Shorts</h2><p>Check 2–31 cuts in playback order to build a private widescreen preview. Keep one revision per story.</p>
+<div id="cuts"></div>
+<details><summary>Schedule Shorts through Buffer</summary>
+<p>Review each cut first. Open the Buffer launcher in this app’s folder. Choose your cuts by number, channels, first UTC time and spacing. It shows a final plan before uploading. Use Preview mode to practise offline. No key goes into this page.</p></details>
+<label>Week starting Monday<input id="week" type="date"></label>
+<button id="preview" class="action">Build preview &nbsp; →</button>
+<p>One preview per week. Publishing uses a separate verified edition. See docs/YOUTUBE.md.</p>
+<h2>Weeklies</h2><div id="weeks"></div></aside>
+<article class="panel"><h2 id="watchtitle">Pick a cut to play</h2><video id="watch" controls playsinline></video>
+<pre id="copy"></pre><p>Look under outputs or editions in your data folder to find the video and its metadata.</p></article></div>
+</section>
+<section hidden id="stats"><h1>YouTube performance</h1><div class="panel"><h2>Views on linked public Shorts</h2>
+<p>Each bar sums the lifetime views reported for that day's public selection. Counts can change when you add or remove videos.</p>
+<div id="chart"></div></div></section>
+</main>
+<template id="row"><div class="clip">
+<div class="bar"><b></b><button class="jump">Seek</button><button class="use">Use playhead</button></div>
+<div class="fields"><label>Start · sec<input class="start" type="number" min="0" step="0.01"></label><label>Framing<select class="mode"><option value="fit">Fit full HUD</option><option value="crop">Fill vertical</option></select></label><label>Crop focus<select class="focus"><option value="0">Left</option><option value="0.5">Centre</option><option value="1">Right</option></select></label></div>
+<label>Heading<input class="heading" maxlength="24"></label>
+<label>Caption<input class="text" maxlength="62"></label>
+</div></template>
+</body></html>

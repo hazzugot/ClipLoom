@@ -1,0 +1,58 @@
+{
+  "id": "mailbox",
+  "title": "What should be inside this mailbox?",
+  "episode": 1,
+  "revision": 1,
+  "width": 1080,
+  "voice": false,
+  "description": "I’m building a mailbox game. Would you open a mysterious letter or send it back?",
+  "tags": [
+    "Roblox",
+    "GameDev",
+    "MailboxGame"
+  ],
+  "clips": [
+    {
+      "start": 0,
+      "heading": "New delivery",
+      "text": "I’m making a game about a mailbox.",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 4,
+      "heading": "The envelope",
+      "text": "What if every letter held a secret?",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 8,
+      "heading": "Your choice",
+      "text": "Would you open the first one?",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 12,
+      "heading": "A clue",
+      "text": "It could lead to a hidden prize.",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 16,
+      "heading": "Or a prank",
+      "text": "Or it might be a prank.",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 20,
+      "heading": "You decide",
+      "text": "What should I put inside next?",
+      "mode": "fit",
+      "focus": 0.5
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "mailroute",
+  "title": "Help design my next delivery route",
+  "episode": 1,
+  "revision": 1,
+  "width": 1080,
+  "voice": false,
+  "description": "Which stop would you add to this mailbox game?",
+  "tags": [
+    "Roblox",
+    "GameDev",
+    "MailboxGame"
+  ],
+  "clips": [
+    {
+      "start": 0,
+      "heading": "New route",
+      "text": "Help me design a new delivery route.",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 4,
+      "heading": "First stop",
+      "text": "Where should the first letter go?",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 8,
+      "heading": "The shortcut",
+      "text": "Would you take a shortcut through town?",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 12,
+      "heading": "Lost mail",
+      "text": "What if a package went missing?",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 16,
+      "heading": "The reward",
+      "text": "Which reward would make the trip worth it?",
+      "mode": "fit",
+      "focus": 0.5
+    },
+    {
+      "start": 20,
+      "heading": "Next update",
+      "text": "Tell me where to deliver next.",
+      "mode": "fit",
+      "focus": 0.5
+    }
+  ]
+}
